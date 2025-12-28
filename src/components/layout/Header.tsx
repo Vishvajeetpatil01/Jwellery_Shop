@@ -10,12 +10,15 @@ const Header = () => {
 
   const navLinks = [
     { path: "/", label: "Home" },
-    { path: "/collection", label: "Collection" },
-    { path: "/customize", label: "Customize" },
+    { path: "/custom-order", label: "Customize" },
     { path: "/contact", label: "Contact" },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  // Consider parent routes active for nested paths (e.g. /custom-order)
+  const isActive = (path: string) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname.startsWith(path);
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass-card">
@@ -31,22 +34,64 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`relative font-body text-sm tracking-wide transition-colors duration-300 ${
-                  isActive(link.path)
-                    ? "text-gold"
-                    : "text-foreground/80 hover:text-gold"
-                }`}
-              >
-                {link.label}
-                {isActive(link.path) && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 gradient-gold rounded-full" />
-                )}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              // Render Collections as a dropdown
+              if (link.path === "/gold") {
+                const active = isActive(link.path);
+                return (
+                  <div
+                    key="collections"
+                    className="relative"
+                    onMouseEnter={() => setIsCollectionsOpen(true)}
+                    onMouseLeave={() => setIsCollectionsOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setIsCollectionsOpen((s) => !s)}
+                      className={`relative font-body text-sm tracking-wide transition-colors duration-300 ${
+                        active ? "text-gold" : "text-foreground/80 hover:text-gold"
+                      }`}
+                      aria-expanded={isCollectionsOpen}
+                      aria-haspopup="true"
+                    >
+                      {link.label}
+                      {active && (
+                        <span className="absolute -bottom-1 left-0 right-0 h-0.5 gradient-gold rounded-full" />
+                      )}
+                    </button>
+
+                    {/* Dropdown */}
+                    {isCollectionsOpen && (
+                      <div className="fixed top-20 right-6 w-44 bg-white rounded-2xl shadow-lg border p-2 z-50 text-slate-900">
+                        <Link to="/gold" className="block px-4 py-2 rounded hover:bg-slate-50 text-slate-900" onClick={() => setIsCollectionsOpen(false)}>
+                          Gold Jewellery
+                        </Link>
+                        <Link to="/silver" className="block px-4 py-2 rounded hover:bg-slate-50 text-slate-900" onClick={() => setIsCollectionsOpen(false)}>
+                          Silver Jewellery
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`relative font-body text-sm tracking-wide transition-colors duration-300 ${
+                    isActive(link.path)
+                      ? "text-gold"
+                      : "text-foreground/80 hover:text-gold"
+                  }`}
+                >
+                  {link.label}
+                  {isActive(link.path) && (
+                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 gradient-gold rounded-full" />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Call Button */}
@@ -70,20 +115,45 @@ const Header = () => {
         {isMenuOpen && (
           <nav className="md:hidden py-6 border-t border-border/50 animate-fade-in-up">
             <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`font-body text-lg py-2 transition-colors duration-300 ${
-                    isActive(link.path)
-                      ? "text-gold"
-                      : "text-foreground/80 hover:text-gold"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                if (link.path === "/gold") {
+                  return (
+                    <div key="mobile-collections" className="space-y-1">
+                      <button
+                        onClick={() => setMobileCollectionsOpen((s) => !s)}
+                        className={`w-full text-left font-body text-lg py-2 transition-colors duration-300 ${
+                          isActive(link.path) ? "text-gold" : "text-foreground/80 hover:text-gold"
+                        }`}
+                      >
+                        {link.label}
+                      </button>
+
+                      {mobileCollectionsOpen && (
+                        <div className="pl-4">
+                          <Link to="/gold" onClick={() => { setIsMenuOpen(false); setMobileCollectionsOpen(false); }} className="block py-2">Gold Jewellery</Link>
+                          <Link to="/silver" onClick={() => { setIsMenuOpen(false); setMobileCollectionsOpen(false); }} className="block py-2">Silver Jewellery</Link>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`font-body text-lg py-2 transition-colors duration-300 ${
+                      isActive(link.path)
+                        ? "text-gold"
+                        : "text-foreground/80 hover:text-gold"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+
               <a href={`tel:${shopInfo.phone}`} className="mt-4">
                 <Button variant="gold" size="lg" className="w-full">
                   <Phone className="w-4 h-4" />

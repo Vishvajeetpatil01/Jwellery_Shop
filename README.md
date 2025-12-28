@@ -1,73 +1,43 @@
-# Welcome to your Lovable project
+# Glimmering Gems Showcase
 
-## Project info
+This project is a React + Vite jewellery showcase (catalog + inquiry) with nested JSON data for gold and silver collections.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Quick start:
 
-## How can I edit this code?
+```bash
+# install
+pnpm install
 
-There are several ways of editing your application.
+# dev
+pnpm dev
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+# build
+pnpm build
 ```
 
-**Edit a file directly in GitHub**
+Features:
+- Home → Metal → Category → Items → Item Details flow
+- Nested data in `src/data/jewellery.ts`
+- Search by name/ID, filter by weight, breadcrumb navigation
+- Lazy-loaded images, image zoom modal, sticky call button on mobile
+- Custom order form (no backend)
+## Development & Deployment
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+You can edit and run this project locally or deploy it as a static site.
 
-**Use GitHub Codespaces**
+Local development:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```bash
+# install
+npm install
 
-## What technologies are used for this project?
+# dev
+npm run dev
 
-This project is built with:
+# build
+npm run build
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Recommended static hosts: Vercel, Netlify, GitHub Pages, or S3 + CloudFront. To deploy to Vercel or Netlify, connect your repository and set the build command to `npm run build` and the publish directory to `dist` (or follow the platform's defaults).
 
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+This repository no longer depends on any third-party "Lovable" tooling; it's a standard React + Vite project.

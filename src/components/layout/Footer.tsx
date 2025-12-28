@@ -28,14 +28,14 @@ const Footer = () => {
               <Link to="/" className="text-muted-foreground hover:text-gold transition-colors text-sm">
                 Home
               </Link>
-              <Link to="/collection" className="text-muted-foreground hover:text-gold transition-colors text-sm">
-                Our Collection
-              </Link>
-              <Link to="/customize" className="text-muted-foreground hover:text-gold transition-colors text-sm">
+              <Link to="/custom-order" className="text-muted-foreground hover:text-gold transition-colors text-sm">
                 Custom Orders
               </Link>
               <Link to="/contact" className="text-muted-foreground hover:text-gold transition-colors text-sm">
                 Contact Us
+              </Link>
+              <Link to="/admin" className="text-muted-foreground hover:text-gold transition-colors text-sm">
+                Admin
               </Link>
             </nav>
           </div>
@@ -44,13 +44,13 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="font-display text-lg text-foreground">Categories</h4>
             <nav className="flex flex-col gap-3">
-              <Link to="/collection?material=Gold" className="text-muted-foreground hover:text-gold transition-colors text-sm">
-                Gold Jewellery
-              </Link>
-              <Link to="/collection?material=Silver" className="text-muted-foreground hover:text-gold transition-colors text-sm">
-                Silver Jewellery
-              </Link>
-              <Link to="/customize" className="text-muted-foreground hover:text-gold transition-colors text-sm">
+                <Link to="/gold" className="text-muted-foreground hover:text-gold transition-colors text-sm">
+                  Gold Jewellery
+                </Link>
+                <Link to="/silver" className="text-muted-foreground hover:text-gold transition-colors text-sm">
+                  Silver Jewellery
+                </Link>
+              <Link to="/custom-order" className="text-muted-foreground hover:text-gold transition-colors text-sm">
                 Personalized Pieces
               </Link>
             </nav>
@@ -98,7 +98,7 @@ const Footer = () => {
               © {new Date().getFullYear()} {shopInfo.name}. All rights reserved.
             </p>
             <p className="text-muted-foreground text-sm">
-              Crafted with <span className="text-gold">♥</span> for jewellery lovers
+              Crafted with <span className="text-gold">Elegance</span> for jewellery lovers
             </p>
           </div>
         </div>
